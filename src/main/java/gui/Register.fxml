@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.RegisterController">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+    <Label text="REGISTER" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+    <TextField fx:id="nameField" promptText="Full Name"/>
+    <TextField fx:id="emailField" promptText="Email"/>
+    <PasswordField fx:id="passwordField" promptText="Password"/>
+    <ComboBox fx:id="roleComboBox" promptText="Select Role" prefWidth="200"/>
+    <Button text="Create Account" onAction="#handleRegister" prefWidth="150"/>
+    <Hyperlink text="Back to Login" onAction="#switchToLogin"/>
+</VBox>

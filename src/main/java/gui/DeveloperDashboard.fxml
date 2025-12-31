@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.TechnicalController" style="-fx-padding: 20;">
+    <Label text="Developer Dashboard" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2980b9;"/>
+    <Label text="Welcome, Developer!" style="-fx-font-size: 16px;"/>
+
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
+        <!-- Assigned Tasks Section -->
+        <VBox spacing="10" HBox.hgrow="ALWAYS">
+            <Label text="My Assigned Tasks" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+             <TableView fx:id="assignedTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="titleColumn" text="Title" prefWidth="200"/>
+                    <TableColumn fx:id="statusColumn" text="Status" prefWidth="100"/>
+                     <TableColumn fx:id="priorityColumn" text="Priority" prefWidth="100"/>
+                </columns>
+            </TableView>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Update Status:"/>
+                <ChoiceBox fx:id="statusBox"/>
+                <Button text="Update" onAction="#handleUpdateStatus" style="-fx-background-color: #2ecc71; -fx-text-fill: white;"/>
+            </HBox>
+        </VBox>
+
+        <!-- Bug Report Section -->
+        <VBox spacing="10" style="-fx-border-color: #bdc3c7; -fx-border-width: 1; -fx-padding: 15; -fx-background-color: #ecf0f1;" prefWidth="300">
+            <Label text="Report a Bug" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+            <TextField fx:id="bugTitleField" promptText="Bug Title"/>
+            <TextArea fx:id="bugDescField" promptText="Description" prefHeight="100" wrapText="true"/>
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="Priority:"/>
+                <ChoiceBox fx:id="bugPriorityBox"/>
+            </HBox>
+            <Button text="Report Bug" onAction="#handleReportBug" style="-fx-background-color: #e74c3c; -fx-text-fill: white;"/>
+        </VBox>
+    </HBox>
+
+    <Separator/>
+    <Button text="Logout" onAction="#handleLogout" style="-fx-background-color: #7f8c8d; -fx-text-fill: white;"/>
+</VBox>

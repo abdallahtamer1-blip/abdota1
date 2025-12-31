@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.ScrumMasterController" style="-fx-padding: 20;">
+    <Label text="Scrum Master Dashboard" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+    <Label text="Welcome, Scrum Master!" style="-fx-font-size: 16px;"/>
+
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
+        <!-- Sprint Creation Section -->
+        <VBox spacing="10" style="-fx-border-color: #bdc3c7; -fx-border-width: 1; -fx-padding: 15; -fx-background-color: #ecf0f1;" prefWidth="300">
+            <Label text="Create Sprint" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+            <TextField fx:id="sprintGoalField" promptText="Sprint Goal"/>
+            <DatePicker fx:id="startDatePicker" promptText="Start Date"/>
+            <DatePicker fx:id="endDatePicker" promptText="End Date"/>
+            <Button text="Create Sprint" onAction="#handleCreateSprint" style="-fx-background-color: #8e44ad; -fx-text-fill: white;"/>
+        </VBox>
+
+        <!-- Backlog Management Section -->
+        <VBox spacing="10" HBox.hgrow="ALWAYS">
+            <Label text="Product Backlog" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+             <TableView fx:id="backlogTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="titleColumn" text="Title" prefWidth="200"/>
+                    <TableColumn fx:id="statusColumn" text="Status" prefWidth="100"/>
+                     <TableColumn fx:id="priorityColumn" text="Priority" prefWidth="100"/>
+                </columns>
+            </TableView>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Assign To:"/>
+                <ComboBox fx:id="assigneeBox"/>
+                <Button text="Assign" onAction="#handleAssignTask" style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <Separator/>
+    <Button text="Logout" onAction="#handleLogout" style="-fx-background-color: #e74c3c; -fx-text-fill: white;"/>
+</VBox>
